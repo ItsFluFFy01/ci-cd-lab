@@ -43,3 +43,14 @@ jobs:
 
       - name: Run tests
         run: npm test
+
+      - name: Verify Secret Access
+        env:
+          DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
+        run: |
+          if [ "$DEPLOY_TOKEN" != "mon-secret-fictif-123" ]; then
+            echo "Erreur : Le secret n'est pas accessible ou incorrect."
+            exit 1
+          else
+            echo "Le secret est accessible correctement."
+          fi
